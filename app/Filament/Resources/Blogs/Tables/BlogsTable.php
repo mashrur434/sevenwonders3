@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Blogs\Tables;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -16,21 +17,18 @@ class BlogsTable
             ->columns([
                 TextColumn::make('title')
                     ->searchable(),
-                    
+
                 TextColumn::make('post_date')
                     ->date()
                     ->sortable(),
                 TextColumn::make('description')
                     ->searchable()
-                    ->sortable(),
-                    
-                    
-                    
+                    ->limit(80),
 
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                IconColumn::make('is_active')
+                    ->label('Published')
+                    ->boolean(),
+
                 TextColumn::make('updated_at')
                     ->dateTime()
                     ->sortable()

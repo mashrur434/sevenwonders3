@@ -26,7 +26,7 @@ class SubscriberResource extends Resource
     use InteractsWithForms;
     protected static ?string $model = Subscriber::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
 
     public string $email = '';
     protected static ?string $recordTitleAttribute = 'Subscriber';

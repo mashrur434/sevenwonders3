@@ -11,7 +11,7 @@ body {
   font-family: 'Montserrat', sans-serif;
   font-size: 40px;
   font-weight: 600;
-  
+
   color: #fff;
 }
 
@@ -20,7 +20,7 @@ body {
   font-family: 'Montserrat', sans-serif;
   font-size: 20px;
   font-weight: 800;
-  
+
   color: #fff;
 }
 
@@ -29,7 +29,7 @@ body {
   font-family: 'Oswald', sans-serif;
   font-size: 200px;
   font-weight: 400;
-  
+
   text-transform: uppercase;
   color: #fff;
   line-height: 1.1;
@@ -47,13 +47,13 @@ body {
     position: absolute;
     top: 0;
     left: 0;
-    
+
     width: 100%;
     height: 100%;
     object-fit: cover;
     z-index: 1;
-    transform: scale(1.5);
-    
+    transform: none;
+
 }
 
 
@@ -69,7 +69,7 @@ body {
     position: relative;
     z-index: 2;
     font-size: 1.5rem;
-    font-weight: bold; 
+    font-weight: bold;
     text-align :center;
 }
 
@@ -77,7 +77,7 @@ body {
     position: relative;
     z-index: 2;
     font-size: 1.5rem;
-    font-weight: bold; 
+    font-weight: bold;
     text-align :center;
 }
 
@@ -104,7 +104,7 @@ body {
     font-family: 'Montserrat', sans-serif;
     font-size: 48px;
     font-weight: 600;
-    
+
     margin-bottom: 10px;
 }
 
@@ -130,7 +130,7 @@ body {
 /* Common section styles */
 section {
     position: relative;
-    
+
     display: flex;
 }
 
@@ -139,7 +139,7 @@ section {
     position: absolute;
     width: 100%;
     height: 100%;
-    
+
     top: 0;
     left: 0;
 }
@@ -157,11 +157,11 @@ section {
     line-height: 1.6;
     color: #ffffff;
      /* pure white for brightness */
-  
+
   font-weight: bold;
   text-shadow: 0 0 8px #00ffff,   /* cyan glow */
     0 0 15px #00ffff,  /* stronger outer glow */
-    0 0 25px #00ffff;  /* extended glow for neon effect */; 
+    0 0 25px #00ffff;  /* extended glow for neon effect */;
 }
 
 .author {
@@ -180,12 +180,95 @@ section {
     background: url('https://images.unsplash.com/photo-1511379938547-c1f69419868d') center/cover no-repeat;
 }
 .d-section{
-    background-color: #282E34; 
-    
+    background-color: #282E34;
+
 }
 .e{
     font-family: 'Belgrad', sans-serif;
-    font-style:italic;
+  font-style:italic;
+
+}
+
+@media (max-width: 992px) {
+  .hero-main {
+    font-size: clamp(64px, 16vw, 130px);
+    line-height: 1.05;
+  }
+
+  .hero-title {
+    font-size: clamp(24px, 6vw, 34px);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(14px, 4vw, 20px);
+  }
+
+  .review-section blockquote,
+  .review-sectiona blockquote,
+  .review-sectionaa blockquote,
+  .review-section3 blockquote,
+  .review-sectiond blockquote,
+  .blog blockquote,
+  .blog .v blockquote,
+  .about-section blockquote,
+  .social-section blockquote,
+  .video-section blockquote {
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    margin-left: 20px;
+    margin-right: 20px;
+    letter-spacing: 1px;
+    white-space: normal;
+  }
+
+  .state-filter-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .state-btn2,
+  .state-btn3,
+  .state-btn4,
+  .state-btn5 {
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    padding: 8px 12px;
+  }
+
+  .video-gallery {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 576px) {
+  .review-section3,
+  .review-sectiond {
+    height: auto;
+    min-height: 380px;
+    background-attachment: scroll;
+  }
+
+  .blog .blog-desc {
+    margin-left: 14px;
+    margin-right: 14px;
+    line-height: 1.45;
+  }
+
+  .contact-section .s {
+    width: 100%;
+    padding: 0 12px;
+  }
+
+  .contact-section .intro-text,
+  .contact-section .q,
+  .contact-section .copyright,
+  .contact-section .footer-text {
+    overflow-wrap: anywhere;
+  }
 }
 
 #countdown {
@@ -264,19 +347,19 @@ section {
     .event-card {
       background-color: #1f1f1f;
       border: 1px solid #333;
-      
+
       position: relative;
       overflow: hidden;
     }
-  
+
     .event-card .date {
-      
+
       color: #f0c14b;
       font-weight: 100;
 
     }
     .event-card .datea {
-      
+
       color: white;
       font-weight: 100;
       font-size: 0.9rem;
@@ -287,10 +370,10 @@ section {
       font-weight: 20;
       border-radius: 0%;
       font-size: .8rem;
-      
+
       width: 20%;
       height: 30%;
-      
+
     }
     .aaa {
       background-color: #3E4857;;
@@ -298,29 +381,29 @@ section {
       font-weight: 20;
       border-radius: 0%;
       font-size: 1rem;
-      
+
       width: 35%;
       height: 40%;
-      
+
     }
     .days-left {
-      
+
       margin-top: 5px;
-      
+
       background-color: black;
       color: white;
       font-size: 0.9rem;
-      
-      
-      
-      
-      
-      
-      
-      
+
+
+
+
+
+
+
+
     }
 
-    .floating-ticket-btn {  
+    .floating-ticket-btn {
      position: fixed;
     bottom: 20px;
     right: 20px;
@@ -351,8 +434,8 @@ section {
 .state-filter-wrap{
     margin: 2px auto 2px auto;
     text-align: center;
-    
-    
+
+
 }
 
 .ribbon{
@@ -366,7 +449,7 @@ section {
 }
 .social-icons {
             display: flex;
-            
+
             justify-content: center;
            margin-bottom: 25px;
            margin-top: 3px;
@@ -441,7 +524,7 @@ section {
             text-align: center;
             margin-bottom: 30px;
         }
-        
+
         .concert-image {
             width: 100%;
             height: auto;
@@ -450,7 +533,7 @@ section {
         .quote-section {
             position: relative;
         }
-        
+
         .quote-overlay {
             position: absolute;
             bottom: 0;
@@ -460,7 +543,7 @@ section {
             color: white;
             padding: 40px 30px 30px;
         }
-        
+
         .quote-text {
             font-size: 1.35rem;
             font-weight: 500;
@@ -475,7 +558,7 @@ section {
             border-radius: 50px;
             transition: all 0.3s;
         }
-        
+
         .buy-tickets-btn:hover {
             background-color: #e76f51;
             transform: translateY(-2px);
@@ -485,7 +568,7 @@ section {
             padding: 8px 15px;
             border-bottom: 1px solid #ddd;
         }
-        
+
         .tab {
             background: white;
             border: 1px solid #ddd;
@@ -653,7 +736,7 @@ cddate{display:block; text-transform:uppercase; font-size:25px; color:#d4af37; m
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    
+
     text-align: center;
     padding: 20px;
     background-color: rgba(0,0,0,0.5);
@@ -698,7 +781,7 @@ cddate{display:block; text-transform:uppercase; font-size:25px; color:#d4af37; m
     animation: fadeDown 1.2s ease;
 }
 .review-section {
-  
+
   position: relative;
   padding: 80px 20px;
   color: #fff;
@@ -746,7 +829,7 @@ cddate{display:block; text-transform:uppercase; font-size:25px; color:#d4af37; m
   letter-spacing: 2px;
 }
 .review-sectionaa blockquote{
-    
+
      font-size: 2.3rem;
   font-style: italic;
   margin-bottom: 5px;
@@ -755,14 +838,14 @@ cddate{display:block; text-transform:uppercase; font-size:25px; color:#d4af37; m
   text-align: center;
   font-weight: 1000;
   letter-spacing: 4px;
-  
-  
+
+
 }
 .ac{
     padding-top: 17px;
     padding-bottom: 10px;
 }
-.aaaaa blockquote{
+.social-section blockquote{
     font-size: 2.3rem;
   font-style: italic;
   margin-bottom: 20px;
@@ -774,11 +857,11 @@ cddate{display:block; text-transform:uppercase; font-size:25px; color:#d4af37; m
   text-shadow: 0 0 1px currentColor;
   letter-spacing: 3px;
 }
-.bbbbb blockquote{
-    
+.about-section blockquote{
+
      font-size: 2.3rem;
   font-style: italic;
-  white-space: nowrap;
+  white-space: normal;
   text-transform: uppercase;
   margin-bottom: 5px;
   margin-top: 15px;
@@ -789,10 +872,10 @@ cddate{display:block; text-transform:uppercase; font-size:25px; color:#d4af37; m
   text-align: left;
   font-weight: 1000;
   height: auto;
-  margin: 20px 0px 6px 150px;
-  
+  margin: 20px 25px 12px;
+
 }
-.ccccc blockquote{
+.video-section blockquote{
     font-size: 2.3rem;
   font-style: italic;
   margin-bottom: 5px;
@@ -893,7 +976,7 @@ font-size: 2.3rem;
 .review-sectiona{
   background-size: cover;
   background-position: center;
-  background-repeat: no-repeat; 
+  background-repeat: no-repeat;
   position: relative;
   padding: 30px 30px;
   color: #fff;
@@ -936,11 +1019,11 @@ blockquote.john{
     transform: translateY(-1px);
     font-size: 1.2rem;
     font-weight: 1000;
-    
+
 }
 .state-btn{
         display: inline-block;
-    
+
     letter-spacing: 1px;
     padding-top: 4px;
     padding-bottom:6px;
@@ -954,12 +1037,12 @@ blockquote.john{
     font-size: 1.6rem;
      text-shadow: 0 0 1px currentColor;
     text-transform: uppercase;
-    
+
     transition: background .2s, color .2s, border-color .2s, transform .2s;
 }
 .state-btn5{
         display: inline-block;
-    
+
     letter-spacing: 1px;
     padding-top: 5px;
     padding-bottom:7px;
@@ -978,7 +1061,7 @@ blockquote.john{
 }
 .state-btn4{
         display: inline-block;
-    
+
     letter-spacing: 2px;
     padding-top: 6px;
     padding-bottom: 6px;
@@ -1099,28 +1182,85 @@ blockquote.john{
     .ff {
   display: flex;
   justify-content: center; /* centers children horizontally */
-  text-align: center; 
-  
+  text-align: center;
+
   margin-bottom: 25px;      /* ensures text inside is centered */
 }
 .ff p{
     margin-top: 20px;
 }
+
+/* Blog pagination (Laravel links) */
+.blog .ff .pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.blog .ff p.small.text-muted {
+  display: none !important;
+}
+
+.blog .ff .page-item {
+  margin: 0;
+}
+
+.blog .ff .page-link {
+  border: 1px solid #dab263;
+  background: #fff;
+  color: #222;
+  border-radius: 4px;
+  min-width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0 12px;
+  transition: all .2s ease;
+}
+
+.blog .ff .page-link:hover {
+  background: #dab263;
+  color: #000;
+  border-color: #dab263;
+}
+
+.blog .ff .page-item.active .page-link {
+  background: #dab263;
+  border-color: #dab263;
+  color: #000;
+}
+
+.blog .ff .page-item.disabled .page-link {
+  background: #f1f1f1;
+  border-color: #ddd;
+  color: #9a9a9a;
+}
+
+.blog .ff .page-link:focus {
+  box-shadow: 0 0 0 0.2rem rgba(218, 178, 99, 0.35);
+}
+
  .contact-section{
       background:#d5b164;
       min-height:100vh;
-      
+
       padding:70px 20px 40px;
       text-align:center;
     }
 
     .swirl-img{
-      
+
       margin: 0 auto 40px;
       display: block;
       width: 90px;           /* keep your size */
   height: auto;
-      
+
     }
 
     .contact-title{
@@ -1132,24 +1272,27 @@ blockquote.john{
       text-shadow: 0 0 1px currentColor;
     }
      .intro-text{
-      
+
       margin:0 auto 20px;
       font-size:15px;
-      white-space: nowrap;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: normal;
       color:#111;
       font-weight: 1000;
       margin-bottom: 20px;
-      
+      max-width: min(900px, 100%);
+
     }
 
-    
+
 
     .s .contact-block .contact-heading{
       font-size:15px;
       font-weight:1000;
       margin-bottom: 0;
       color:#000;
-      
+
     }
     .s .contact-block .q{
       margin:0;
@@ -1161,7 +1304,7 @@ blockquote.john{
 
     .s .privacy-link{
       display:inline-block;
-      
+
       color:#fff;
       text-decoration:none;
       font-size:15px;
@@ -1172,7 +1315,7 @@ blockquote.john{
     }
 
     .s .copyright{
-      
+
       font-size:16px;
       color:#222;
     }
@@ -1181,7 +1324,7 @@ blockquote.john{
       padding-top: 20px;
       padding-bottom: 20px;
      }
-     
+
      /* .social-link {
       width:35px;
       height:35px;
@@ -1196,9 +1339,9 @@ blockquote.john{
       transition:0.3s;
     } */
 
-    
 
-    
+
+
      .facebook{
       background:#3159a6;
     }
@@ -1225,7 +1368,7 @@ blockquote.john{
     }
 
 /* Remove default margin between sections and div */
-.bbbbb{
+.about-section{
   padding-top: 20px;
 
 }
@@ -1233,63 +1376,60 @@ blockquote.john{
 
 
 
-.aaaaa {
+.social-section {
   display: flex;
   flex-direction: column;
   align-items: center;       /* centers children horizontally */
-  
-  
+
+
   text-align: center;
-  
+
 }
 .socialmediaicons {
   display: flex;
   flex-direction: row;
   justify-content: center;   /* centers icons horizontally */
   align-items: center;
-  gap: 6px;       /* centers vertically if height is set */
+  gap: 8px;       /* centers vertically if height is set */
                    /* adds spacing between icons */
 }
 .socialmediaicons .social-link{
-   
-     padding-top: 15px;
-     padding-bottom: 20px;
-      font-size:40px; 
-      width:70px;
-       text-align:center;
-        text-decoration:none;
-         margin:5px 2px;
-        
-    }
-     .facebook{
-      background:#3159a6;
-    }
-    .socialmediaicons  .facebook {
-       background:#3159a6;
-       color:#3159a6 ;
-    }
-   .socialmediaicons  .facebook i {
-       color: #fff;
-        background:#3159a6;
-    }
- .socialmediaicons  .instagram {
-        background:#0f5f87;
-         color:#0f5f87 ;
-    }
-     .socialmediaicons .instagram i {
-  color: #fff;
-  background:#0f5f87;
-     }
-      .socialmediaicons .spotify{
-      background:#1DB954;
-      color:#1DB954;
-    }
-    .socialmediaicons .spotify i {
-  color: #fff;
-  background:#1DB954;
-     }
+  width: 72px;
+  aspect-ratio: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  text-decoration: none;
+}
 
-  
+.socialmediaicons .social-link.facebook {
+  background: #3159a6;
+}
+
+.socialmediaicons .social-link.instagram {
+  background: #0f5f87;
+}
+
+.socialmediaicons .social-link.spotify {
+  background: #1DB954;
+}
+
+.socialmediaicons .social-link i {
+  color: #fff !important;
+  background: transparent !important;
+  font-size: 22px;
+  line-height: 1;
+  width: auto;
+  height: auto;
+  display: block;
+  padding: 0;
+  margin: 0;
+}
+
+
     .social-icons .social-link{
        width:35px;
       height:35px;
@@ -1331,7 +1471,7 @@ blockquote.john{
     font-size: 2.3 rem;
     font-style: italic;
     line-height: 1;
-    
+
     max-width: 1100px;
     font-weight: 1000;
     color:#000;
@@ -1354,10 +1494,10 @@ blockquote.john{
 
 
 
-/* Ensure .bbbbb fills flush against neighbors */
+/* Ensure about section fills flush against neighbors */
 
 
-        
+
 
 
 /* Responsive */

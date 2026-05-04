@@ -7,6 +7,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Table;
 
 class EventsTable
@@ -24,22 +25,31 @@ class EventsTable
                     ->searchable(),
                 TextColumn::make('state')
                     ->searchable(),
-                TextColumn::make('ticket_url')
-                    ->label('Ticket Link'),
-                    
-                    
-
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
+                TextColumn::make('latitude')
+                    ->numeric(decimalPlaces: 4)
                     ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('longitude')
+                    ->numeric(decimalPlaces: 4)
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('ticket_url')
+                    ->label('Ticket Link')
+                    ->toggleable(isToggledHiddenByDefault: true),
+
+                IconColumn::make('is_active')
+                    ->label('Active')
+                    ->boolean(),
+
+                TextColumn::make('sort_order')
+                    ->label('#')
+                    ->sortable(),
+
+                ImageColumn::make('image')
+                    ->square(),
+
                 TextColumn::make('updated_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-
-                ImageColumn::make('images')
-                ->square(),    
             ])
             ->filters([
                 //
