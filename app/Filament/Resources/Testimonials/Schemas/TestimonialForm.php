@@ -19,6 +19,7 @@ class TestimonialForm
                 ->options([
                     'quote1' => 'Quote Section 1 (below Hero)',
                     'quote2' => 'Quote Section 2 (below About)',
+                    'quote3' => 'Quote Section 3 ("Phenomenal Show" — fixed bg)',
                 ])
                 ->required(),
 

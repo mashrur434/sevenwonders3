@@ -27,6 +27,7 @@ class HomepageSetting extends Model
         'contact_intl_name',
         'contact_intl_company',
         'contact_intl_email',
+        'contact_logo',
     ];
 
     /**

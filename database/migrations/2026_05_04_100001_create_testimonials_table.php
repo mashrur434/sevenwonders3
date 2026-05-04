@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('testimonials', function (Blueprint $table) {
             $table->id();
-            $table->enum('type', ['quote1', 'quote2']);
+            $table->enum('type', ['quote1', 'quote2', 'quote3']);
             $table->string('image')->nullable();
             $table->text('description');
             $table->string('author_name')->nullable();

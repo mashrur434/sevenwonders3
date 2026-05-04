@@ -114,9 +114,9 @@
         <section class="review-section"
             style="background-image: url('{{ $quote1->image ? asset('storage/' . $quote1->image) : asset('images/m.jpg') }}');">
             <div class="review-content ">
-                <blockquote>
+                <p class="quote-text-main">
                     {!! nl2br(e($quote1->description)) !!}
-                </blockquote>
+                </p>
                 <div class="author">{{ $quote1->author_name }}</div>
             </div>
         </section>
@@ -126,9 +126,9 @@
 
     <!-- ===== EVENT SECTION ===== -->
     @if ($nextEvent)
-        <section class="review-sectiona"
+        <section class="next-event-section"
             style="background-image: url('{{ $nextEvent->image ? asset('storage/' . $nextEvent->image) : asset('images/hero-bg.jpg') }}');">
-            <blockquote> "{{ $nextEventDaysToGo }} DAYS UNTIL OUR NEXT SHOW:"</blockquote>
+            <h2 class="next-event-title">"{{ $nextEventDaysToGo }} DAYS UNTIL OUR NEXT SHOW:"</h2>
             <div style="font-size:1.4rem; margin-bottom:15px;">
                 <span class="mb-1" style="color:#dab263; font-weight:bold;">
                     {{ $nextEvent->formatted_date }} </span><br>
@@ -158,11 +158,11 @@
 })();
 </script> --}}
 
-    <section id="events-section" class="review-sectionaa ">
+    <section id="events-section" class="events-list-section ">
         <div class="w-100" style="color:#ffffff;background-color:#282E34 ;padding:25px 25px;">
-            <blockquote>SEE US LIVE!</blockquote>
+            <h2 class="events-list-title">SEE US LIVE!</h2>
 
-            <div class="ac">
+            <div class="events-cta-wrap">
                 <a href="#subscribe-section" class="state-btn2" aria-current="true">BE NOTIFIED OF SHOWS</a>
             </div><br>
 
@@ -213,12 +213,15 @@
                     </div>
                 @endforeach
 
+            </div>
+        </div>
+
     </section>
 
 
     <div class="social-section d-flex flex-column"
         style="color:#000;background-color:white;text-align:center;padding-bottom:5px;padding-top:30px">
-        <blockquote>GET SOCIAL WITH US</blockquote>
+        <h2 class="social-section-title">GET SOCIAL WITH US</h2>
         <div class="socialmediaicons  ">
             @foreach ($socials as $social)
                 <a href="{{ $social->url }}" target="_blank" class="social-link {{ strtolower($social->name) }}">
@@ -319,10 +322,10 @@
     </center>
 
     <section class="review-section3"
-        style="background-image: url('{{ $settings->quote3_image ? asset('storage/' . $settings->quote3_image) : asset('images/i.jpg') }}');">
+        style="background-image: url('{{ $quote3 && $quote3->image ? asset('storage/' . $quote3->image) : asset('images/i.jpg') }}');">
         <div class="bgimg-2">
             <div class="bg-text-center">
-                <blockquote>{!! nl2br(e($settings->quote3_text)) !!}</blockquote>
+                <p class="quote3-text">{!! $quote3 ? nl2br(e($quote3->description)) : '' !!}</p>
                 <div class="star-rating">★ ★ ★ ★ ★</div>
 
             </div>
@@ -330,7 +333,7 @@
     </section>
 
     <div class="about-section" style="color:#000;background-color:#cdae78;">
-        <blockquote>{{ $settings->about_title }}</blockquote>
+        <h2 class="about-section-title">{{ $settings->about_title }}</h2>
         <div style="text-align: justify; margin-left: 25px; margin-right: 25px;">
             {!! $settings->about_content !!}
         </div>
@@ -342,9 +345,9 @@
         <div class="overlay d-flex flex-column align-items-center justify-content-center">
 
             @if ($quote2)
-                <blockquote class="john">
+                <p class="john quote2-text">
                     {!! nl2br(e($quote2->description)) !!}
-                </blockquote>
+                </p>
             @endif
 
             <div class="star-rating">★ ★ ★ ★ ★</div>
@@ -365,7 +368,7 @@
         <div class="video-section"
             style="color:#000;background-color:#cdae78;text-align:center;padding-top:40px;padding-bottom:30px">
             <font color="#000"></font>
-            <blockquote>VIDEO</blockquote>
+            <h2 class="video-section-title">VIDEO</h2>
 
             <section class="video-gallery">
                 @foreach ($videos as $video)
@@ -391,14 +394,14 @@
 
 
     <div id="blog" class="blog" style="color:#000;background-color:#FFFFFF;">
-        <blockquote>BLOG</blockquote>
-        <div class="mb-7  v">
+        <h2 class="blog-section-title">BLOG</h2>
+        <div class="mb-7 blog-list">
             @foreach ($blogs as $blog)
-                <blockquote>
+                <h3 class="blog-post-title">
                     <a href="{{ route('blogs.show', $blog) }}" style="color:inherit; text-decoration:none;">
                         {!! nl2br(e($blog->title)) !!}
                     </a>
-                </blockquote>
+                </h3>
                 <div class="post-date">
                     Posted: <span>{{ $blog->formatted_date }}</span>
                 </div>
@@ -425,14 +428,14 @@
 //       </p>
 //       <div class="custom-line"></div> --}}
         @if ($blogs->hasPages())
-            <section class="ff">
-                <div class="ee">
+            <section class="blog-pagination-wrap">
+                <div class="blog-pagination-inner">
                     {{ $blogs->fragment('blog')->onEachSide(1)->links('vendor.pagination.blog-bootstrap-5') }}
                 </div>
             </section>
         @endif
 
-        <div class="gh" style="color:#fff;background-color:black;text-align:center ;">
+        <div class="partner-section" style="color:#fff;background-color:black;text-align:center ;">
             <h2 style="margin-bottom:20px; margin-top: 40px;">{{ $settings->partner_heading }}</h2>
 
             <p style="max-width:800px;margin:0 auto 25px;">
@@ -447,26 +450,26 @@
         </div>
 
         <!-- <div style="color:#000;background-color:#dab263;padding:25px 20px;text-align:center;z-index:9;position:relative;">
-                                 <div class="section-divider"><img src="gold-swirl-min.png" alt="gold swirl" loading="lazy"></div>
-                                 <h2 class="mb-5">CONTACT</h2><pre><p><strong>Seventh Wonder is presented by former Fleetwood Mac co-Manager, and Personal Manager to Mick Fleetwood, Dennis Dunstan.<br></strong><br><strong>Australian Enquiries:</strong><br>Marc Mancini<br>AAA Entertainment<br>marc@aaaentertainment.com.au</p>
+                                         <div class="section-divider"><img src="gold-swirl-min.png" alt="gold swirl" loading="lazy"></div>
+                                         <h2 class="mb-5">CONTACT</h2><pre><p><strong>Seventh Wonder is presented by former Fleetwood Mac co-Manager, and Personal Manager to Mick Fleetwood, Dennis Dunstan.<br></strong><br><strong>Australian Enquiries:</strong><br>Marc Mancini<br>AAA Entertainment<br>marc@aaaentertainment.com.au</p>
 <p><strong>International Enquiries:</strong><br>Dennis Dunstan<br>Frontrow Management<br>frontrowmanagement@gmail.com</p>
 <p class="mt-10"><a href="http://seventhwonder.com.au/privacypolicy.php" target="new">View our Privacy Policy</a>&nbsp;</p></pre>
-                                 <br><br><center>
-                                   Copyright © <script>
-                                       document.write(new Date().getFullYear())
-                                   </script>2026 Seventh Wonder performs Fleetwood Mac.
-                                   <div class="socialmediaicons socialmediaicons2">
-                                     <a href="https://www.facebook.com/SeventhWonderAU" target="new" class="fa fa-facebook"></a>
-                                     <a href="" target="new" class="fa fa-twitter"></a>
-                                     <a href="" target="new" class="fa fa-youtube"></a>
-                                     <a href="https://www.instagram.com/seventhwonder_fleetwoodmac/" target="new" class="fa fa-instagram"></a>
-                                     <a href="https://open.spotify.com/artist/5z339zPGyxmBt0LLmKtBto?si=Pk9YfMR1RCCfR4i2tJVv6Q" target="new" class="fa fa-spotify"></a>
-                                     <a href="" target="new" class="fa fa-apple"></a>
-                                   </div>
-                                   <br>
-                                   <a href="https://www.aaaentertainment.com.au" target="new"><font color="#000">Built by AAA Entertainment Pty Ltd</font></a>
-                                 </center>
-                                </div> -->
+                                         <br><br><center>
+                                           Copyright © <script>
+                                               document.write(new Date().getFullYear())
+                                           </script>2026 Seventh Wonder performs Fleetwood Mac.
+                                           <div class="socialmediaicons socialmediaicons2">
+                                             <a href="https://www.facebook.com/SeventhWonderAU" target="new" class="fa fa-facebook"></a>
+                                             <a href="" target="new" class="fa fa-twitter"></a>
+                                             <a href="" target="new" class="fa fa-youtube"></a>
+                                             <a href="https://www.instagram.com/seventhwonder_fleetwoodmac/" target="new" class="fa fa-instagram"></a>
+                                             <a href="https://open.spotify.com/artist/5z339zPGyxmBt0LLmKtBto?si=Pk9YfMR1RCCfR4i2tJVv6Q" target="new" class="fa fa-spotify"></a>
+                                             <a href="" target="new" class="fa fa-apple"></a>
+                                           </div>
+                                           <br>
+                                           <a href="https://www.aaaentertainment.com.au" target="new"><font color="#000">Built by AAA Entertainment Pty Ltd</font></a>
+                                         </center>
+                                        </div> -->
 
         @push('scripts')
             <script>

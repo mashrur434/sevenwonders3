@@ -42,26 +42,6 @@ class HomepageSettingForm
                                 ]),
                         ]),
 
-                    Tab::make('Quote 3')
-                        ->schema([
-                            Section::make('Quote Section 3 — "Phenomenal Show"')
-                                ->schema([
-                                    FileUpload::make('quote3_image')
-                                        ->label('Background Image')
-                                        ->image()
-                                        ->disk('public')
-                                        ->directory('sections')
-                                        ->nullable(),
-                                    Textarea::make('quote3_text')
-                                        ->label('Quote Text')
-                                        ->rows(3)
-                                        ->nullable(),
-                                    TextInput::make('quote3_author')
-                                        ->label('Author / Attribution')
-                                        ->nullable(),
-                                ]),
-                        ]),
-
                     Tab::make('About')
                         ->schema([
                             Section::make('About Section')
@@ -101,6 +81,12 @@ class HomepageSettingForm
                         ->schema([
                             Section::make('Contact')
                                 ->schema([
+                                    FileUpload::make('contact_logo')
+                                        ->label('Contact Section Logo')
+                                        ->image()
+                                        ->disk('public')
+                                        ->directory('logos')
+                                        ->nullable(),
                                     TextInput::make('contact_au_name')->label('AU Contact Name')->nullable(),
                                     TextInput::make('contact_au_company')->label('AU Company')->nullable(),
                                     TextInput::make('contact_au_email')->label('AU Email')->email()->nullable(),

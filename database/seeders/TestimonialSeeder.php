@@ -30,6 +30,15 @@ class TestimonialSeeder extends Seeder
                 'created_at'  => now(),
                 'updated_at'  => now(),
             ],
+            [
+                'type'        => 'quote3',
+                'image'       => null,
+                'description' => 'PHENOMENAL SHOW! ABSOLUTELY WORLD-CLASS!!!!! SUPERSTARS',
+                'author_name' => null,
+                'is_active'   => true,
+                'created_at'  => now(),
+                'updated_at'  => now(),
+            ],
         ]);
     }
 }

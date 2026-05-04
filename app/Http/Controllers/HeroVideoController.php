@@ -27,6 +27,11 @@ class HeroVideoController extends Controller
             ->latest('id')
             ->first();
 
+        $quote3 = Testimonial::active()
+            ->where('type', 'quote3')
+            ->latest('id')
+            ->first();
+
         $socials = SocialLink::active()
             ->orderBy('sort_order', 'asc')
             ->get();
@@ -63,6 +68,7 @@ class HeroVideoController extends Controller
             'settings',
             'quote1',
             'quote2',
+            'quote3',
             'socials',
             'blogs',
             'events',

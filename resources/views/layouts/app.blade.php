@@ -53,7 +53,9 @@
 
     <!-- Top Navigation Bar -->
 
-    <a href="{{ url('/#events-section') }}" class="floating-ticket-btn">BUY TICKETS</a>
+    <a href="{{ url('/#events-section') }}" class="floating-ticket-btn">
+        <i class="bi bi-ticket-perforated" style="color:#ff69b4; font-size:1.1em; margin-right:6px;"></i>BUY TICKETS
+    </a>
 
 
     <main>
@@ -64,7 +66,7 @@
     @if ($layoutSettings)
         <section class="contact-section">
             <div class="d-flex flex-column s ">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Gold_swirl_icon.svg/512px-Gold_swirl_icon.svg.png"
+                <img src="{{ $layoutSettings->contact_logo ? asset('storage/' . $layoutSettings->contact_logo) : asset('images/gold-swirl-min.png') }}"
                     alt="gold swirl" class="swirl-img">
 
                 <h3 class="contact-title fw-bold">CONTACT</h3>

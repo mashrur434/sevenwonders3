@@ -30,6 +30,7 @@ return new class extends Migration
             $table->string('contact_intl_name')->nullable();
             $table->string('contact_intl_company')->nullable();
             $table->string('contact_intl_email')->nullable();
+            $table->string('contact_logo')->nullable();
             $table->timestamps();
         });
     }
