@@ -15,6 +15,7 @@ return new class extends Migration
             $table->date('post_date');
             $table->boolean('is_active')->default(true);
             $table->timestamps();
+
         });
     }
 
